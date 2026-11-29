@@ -1040,7 +1040,7 @@ export const calendarData: Record<number, DayData> = {
   344: {
     description: 'Familie macht meistens Urlaub in Griechenland'
   },
-  345 {
+  345: {
     description: 'Wenigstens begrünt'
   },
   346: {
