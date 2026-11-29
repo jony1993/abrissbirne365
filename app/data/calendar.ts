@@ -1008,12 +1008,60 @@ export const calendarData: Record<number, DayData> = {
     description: 'Ohne Worte'
   },  
   334: {
-    description: 'Ohne Worte'
+    description: 'Spannende Erschließung im 2.OG'
   },
   335: {
-    description: 'Ohne Worte'
+    description: 'Wo soll man da beginnen? Halt ein Gesamtkunstwerk aktueller Architektur'
   },
   336: {
+    description: 'Kubismus bis ins Dachrinnendetail'
+  },
+  337: {
+    description: 'Vermutlich eine Revisionsöffnung zur Dachrinnenreinigung'
+  },
+  338: {
+    description: 'Säulen(zu)gang'
+  },
+  339: {
+    description: 'Ohne Worte'
+  },
+  340: {
+    description: 'Des Deutschen liebstes … - die Garage'
+  },   
+  341: {
+    description: 'Ohne Worte'
+  },   
+  342: {
+    description: 'Charakterloses Schirmmützenhaus'
+  },
+  343: {
+    description: 'Trostlos'
+  },  
+  344: {
+    description: 'Familie macht meistens Urlaub in Griechenland'
+  },
+  345 {
+    description: 'Wenigstens begrünt'
+  },
+  346: {
+    description: 'Lieber ohne Worte'
+  },   
+  347: {
+    description: 'Keine Sternwarte'
+  },   
+  348: {
+    description: 'Nachverdichtung, so wie man es nicht machen sollte'
+  },   
+  349: {
+    description: 'Ohne Worte'
+  },
+  350: {
+    description: 'Ohne Worte'
+  },  
+  351: {
+    description: 'Ohne Worte'
+  },
+  352: {
     description: 'Ohne Worte'
   },    
 }
