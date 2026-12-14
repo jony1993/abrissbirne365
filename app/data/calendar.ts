@@ -1053,10 +1053,10 @@ export const calendarData: Record<number, DayData> = {
     description: 'Nachverdichtung, so wie man es nicht machen sollte'
   },   
   349: {
-    description: 'Ohne Worte'
+    description: 'Traurig, aber da'
   },
   350: {
-    description: 'Ohne Worte'
+    description: 'Phantasie kennt keine Grenzen'
   },  
   351: {
     description: 'Ohne Worte'
