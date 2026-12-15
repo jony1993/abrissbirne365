@@ -1059,11 +1059,50 @@ export const calendarData: Record<number, DayData> = {
     description: 'Phantasie kennt keine Grenzen'
   },  
   351: {
-    description: 'Ohne Worte'
+    description: 'Hier waren Zyklopen am Werk'
   },
   352: {
+    description: 'Erkeritis – oder wie ich Dreiecke liebte'
+  }, 
+  353: {
+    description: 'Fassadenöffnungen – wie es mir beliebt'
+  },   
+  354: {
+    description: 'In der Unruhe liegt die Kraft'
+  },   
+  355: {
+    description: 'Ein Haus, wie  Novemberwetter'
+  },
+  356: {
     description: 'Ohne Worte'
-  },    
+  },  
+  357: {
+    description: 'Ein Haus mit Charakter – nein, ein gänzlich gescheiterter Versuch'
+  },
+  358: {
+    description: 'Haus und Garage – wie weit sind wir gekommen'
+  },
+  359: {
+    description: 'Nettes Arrangement'
+  },
+  360: {
+    description: 'Schießscharten-Architektur'
+  },
+  361: {
+    description: 'Ohne Worte'
+  },
+  362: {
+    description: 'Der goldene Schnitt'
+  },
+  363: {
+    description: 'Ohne Worte'
+  },   
+  364: {
+    description: 'Ein Loch im Dach mit Sitzgruppe drunter'
+  },   
+  365: {
+    description: 'Ohne Worte'
+  },
 }
 
 // Helper function to get day data with fallback
