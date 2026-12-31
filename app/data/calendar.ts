@@ -1107,10 +1107,3 @@ export const calendarData: Record<number, DayData> = {
     description: 'Ohne Worte'
   },
 }
-
-// Helper function to get day data with fallback
-export function getDayData(day: number): DayData {
-  return calendarData[day] || {
-    description: ''
-  }
-}

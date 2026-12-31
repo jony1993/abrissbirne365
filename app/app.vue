@@ -10,7 +10,7 @@
       <div class="bg-white rounded-lg shadow-xl overflow-hidden border border-gray-200 animate-pulse">
         <div class="bg-white px-4 py-4 shadow-md">
           <h1 class="text-[18px] md:text-3xl font-black tracking-tight text-gray-900 text-center">
-            <span>Rein's</span> ABRISSBIRNE 2026
+            <span>Rein's</span> ABRISSBIRNE {{ calendarYear }}
           </h1>
         </div>
         <div class="border-b-2 border-dashed border-gray-300 w-full"></div>
@@ -37,13 +37,13 @@
             <!-- Next sheet header -->
             <div class="bg-white px-4 py-4 shadow-md">
               <h1 class="text-[18px] md:text-3xl font-black tracking-tight text-gray-900 text-center">
-                <span>Rein's</span> ABRISSBIRNE 2026
+                <span>Rein's</span> ABRISSBIRNE {{ calendarYear }}
               </h1>
             </div>
             <div class="border-b-2 border-dashed border-gray-300 w-full"></div>
             <div class="relative">
               <img 
-                :src="`/images/${currentDay + 1}.jpg`" 
+                :src="`${imagePath}/${currentDay + 1}.jpg`" 
                 :alt="`Bild des Tages ${currentDay + 1}`" 
                 class="w-full h-auto"
                 @error="handleImageError"
@@ -62,7 +62,7 @@
           <!-- Fixed Header with Title (NOT part of animation) -->
           <div class="bg-white px-4 py-4 shadow-md relative z-10">
             <h1 class="text-[18px] md:text-3xl font-black tracking-tight text-gray-900 text-center">
-              <span>Rein's</span> ABRISSBIRNE 2026
+              <span>Rein's</span> ABRISSBIRNE {{ calendarYear }}
             </h1>
           </div>
           
@@ -74,15 +74,15 @@
               <!-- Cover Image -->
               <template v-if="currentDay === 1">
                 <img 
-                  src="/images/index.png" 
-                  alt="Abriss-Kalender 2026 Cover" 
+                  :src="`${imagePath}/index.png`" 
+                  :alt="`Abriss-Kalender ${calendarYear} Cover`" 
                   class="w-full h-auto"
                 >
               </template>
               <!-- Regular Day Image -->
               <template v-else>
                 <img 
-                  :src="`/images/${currentDay}.jpg`" 
+                  :src="`${imagePath}/${currentDay}.jpg`" 
                   :alt="`Bild des Tages ${currentDay}`" 
                   class="w-full h-auto"
                   @error="handleImageError"
@@ -131,7 +131,7 @@
                 class="text-gray-500 hover:text-gray-900 transition-colors text-sm"
                 @click="jumpToToday"
               >
-                Zum aktuellen Tag →
+                {{ isPastYear ? 'Zum letzten Tag →' : 'Zum aktuellen Tag →' }}
               </button>
             </div>
           </div>
@@ -147,8 +147,31 @@
         >
           Über den Kalender
         </button>
+        <!-- Year switch on small screens -->
+        <div v-if="otherYear" class="mt-4 lg:hidden">
+          <button
+            class="text-gray-400 hover:text-gray-200 underline transition-colors"
+            @click="switchYear(otherYear.year)"
+            @keydown.stop
+          >
+            {{ otherYearLabel }}
+          </button>
+        </div>
       </div>
     </div>
+
+    <!-- Year switch tile (desktop, bottom left) -->
+    <button
+      v-if="isHydrated && otherYear"
+      class="hidden lg:block fixed bottom-6 left-6 z-20 w-40 bg-white rounded-lg shadow-xl overflow-hidden border border-gray-200 text-gray-900 transition-transform hover:scale-105"
+      @click="switchYear(otherYear.year)"
+      @keydown.stop
+    >
+      <span class="block py-2 text-xs font-black tracking-tight">ABRISSBIRNE {{ otherYear.year }}</span>
+      <span class="block border-t-2 border-dashed border-gray-300"></span>
+      <img :src="`${otherYear.imagePath}/index.png`" alt="" class="w-full h-auto">
+      <span class="block py-2 text-sm font-bold">{{ otherYearLabel }}</span>
+    </button>
 
     <!-- About Modal -->
     <Transition name="fade">
@@ -173,6 +196,7 @@
             <li class="list-disc list-inside">Reinhard Reif</li>
             <li class="list-disc list-inside">Claudia Stadler</li>
             <li class="list-disc list-inside">Viktor Berg</li>
+            <li class="list-disc list-inside">Lisa Berg</li>
             <li class="list-disc list-inside">Michael Pledl</li>
             <li class="list-disc list-inside">Karin Reif</li>
             <li class="list-disc list-inside">Diana Gallrapp</li>
@@ -192,16 +216,23 @@
 </template>
 
 <script setup lang="ts">
-import { getDayData } from '~/data/calendar'
+import { calendarYears, getYearFor } from '~/data/years'
 
-const maxDay = 366 // Deckblatt + 365 Tage: Blatt 366 = 31.12.2026
-const calendarYear = 2026
-const STORAGE_KEY = 'abrisskalender_position'
+const maxDay = 366 // Deckblatt + 365 Tage: Blatt 366 = 31.12.
+
+// Year being shown. The server guesses by German time, the client corrects it in onMounted.
+const calendarYear = useState('calendarYear', () =>
+  getYearFor(Number(new Date().toLocaleDateString('en', { timeZone: 'Europe/Berlin', year: 'numeric' }))).year
+)
+const activeYear = computed(() => getYearFor(calendarYear.value))
+const imagePath = computed(() => activeYear.value.imagePath)
+
+useHead({ title: () => `Rein\`s Abriss-Kalender ${calendarYear.value}` })
 
 // Get stamp date in format "DI 19.09.2026"
 // Day 1 = cover, Day 2 = January 1st, so we use dayNumber - 1
 function getStampDate(dayNumber: number): string {
-  const date = new Date(2026, 0, dayNumber - 1)
+  const date = new Date(calendarYear.value, 0, dayNumber - 1)
   const weekday = date.toLocaleDateString('de-DE', { weekday: 'short' }).toUpperCase()
   const dateStr = date.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }).toUpperCase()
   return `${weekday} ${dateStr}`
@@ -210,8 +241,8 @@ function getStampDate(dayNumber: number): string {
 // Format date for display
 // Day 1 = cover, Day 2 = January 1st, so we use dayNumber - 1
 function formatDate(dayNumber: number): string {
-  if (dayNumber === 1) return 'Willkommen zum Abriss-Kalender 2026'
-  const date = new Date(2026, 0, dayNumber - 1)
+  if (dayNumber === 1) return `Willkommen zum Abriss-Kalender ${calendarYear.value}`
+  const date = new Date(calendarYear.value, 0, dayNumber - 1)
   return date.toLocaleDateString('de-DE', { 
     weekday: 'long', 
     year: 'numeric', 
@@ -223,16 +254,17 @@ function formatDate(dayNumber: number): string {
 // Load saved position from localStorage
 function loadSavedPosition(): number {
   if (import.meta.client) {
-    const saved = localStorage.getItem(STORAGE_KEY)
-    return saved ? parseInt(saved, 10) : 1
+    const saved = parseInt(localStorage.getItem(activeYear.value.storageKey) ?? '', 10)
+    return saved >= 1 ? Math.min(saved, maxDay) : 1
   }
   return 1
 }
 
 // Save position to localStorage
 function savPosition(day: number) {
-  if (import.meta.client) {
-    localStorage.setItem(STORAGE_KEY, day.toString())
+  // Previewing must not move the visitor's real position
+  if (import.meta.client && !isPreview.value) {
+    localStorage.setItem(activeYear.value.storageKey, day.toString())
   }
 }
 
@@ -251,7 +283,7 @@ const currentSheet = ref<HTMLElement | null>(null)
 
 // Computed
 const formattedDate = computed(() => formatDate(currentDay.value))
-const dayData = computed(() => getDayData(currentDay.value))
+const dayData = computed(() => activeYear.value.days[currentDay.value] ?? { description: '' })
 const showTearMessage = ref(false)
 const showAbout = ref(false)
 
@@ -271,7 +303,7 @@ const canTear = computed(() => {
   today.setHours(0, 0, 0, 0)
   
   // The next day's date: position (currentDay + 1) corresponds to date (currentDay + 1 - 1) = currentDay
-  const nextDayDate = new Date(calendarYear, 0, currentDay.value) // This is the date of the page being revealed
+  const nextDayDate = new Date(calendarYear.value, 0, currentDay.value) // This is the date of the page being revealed
   nextDayDate.setHours(0, 0, 0, 0)
   
   return today >= nextDayDate
@@ -280,14 +312,15 @@ const canTear = computed(() => {
 // Calculate which calendar day corresponds to today
 const todayCalendarDay = computed(() => {
   const now = new Date()
-  const startOfYear = new Date(calendarYear, 0, 1)
+  const startOfYear = new Date(calendarYear.value, 0, 1)
   now.setHours(0, 0, 0, 0)
   startOfYear.setHours(0, 0, 0, 0)
   
   // Before the calendar year starts
   if (now < startOfYear) return 1
   
-  const diffDays = Math.floor((now.getTime() - startOfYear.getTime()) / (1000 * 60 * 60 * 24))
+  // round, not floor: in summer time midnight is an hour short of a full day
+  const diffDays = Math.round((now.getTime() - startOfYear.getTime()) / (1000 * 60 * 60 * 24))
   // Day 1 = cover, Day 2 = Jan 1st, so today = diffDays + 2
   return Math.min(diffDays + 2, maxDay)
 })
@@ -300,6 +333,31 @@ const showJumpButton = computed(() => {
 // Jump to today's calendar day
 function jumpToToday() {
   currentDay.value = todayCalendarDay.value
+}
+
+// Years that have started (preview shows all of them)
+const thisYear = ref(calendarYear.value)
+const isPastYear = computed(() => calendarYear.value < thisYear.value)
+const availableYears = computed(() => calendarYears.filter(y => isPreview.value || y.year <= thisYear.value))
+
+// The year to jump to: the previous one, or from the oldest one the next
+const otherYear = computed(() =>
+  availableYears.value.filter(y => y.year < calendarYear.value).at(-1)
+  ?? availableYears.value.find(y => y.year > calendarYear.value)
+)
+const otherYearLabel = computed(() => {
+  if (!otherYear.value) return ''
+  return otherYear.value.year < calendarYear.value
+    ? `← Zurück zu ${otherYear.value.year}`
+    : `Weiter zu ${otherYear.value.year} →`
+})
+
+function switchYear(year: number) {
+  clearTimeout(tearTimer)
+  tearAnimation.value = ''
+  calendarYear.value = year
+  currentDay.value = loadSavedPosition()
+  window.scrollTo({ top: 0 })
 }
 
 // Watch currentDay to update input and save position
@@ -335,8 +393,9 @@ function goToDay() {
 }
 
 // Tear off animation
+let tearTimer: ReturnType<typeof setTimeout> | undefined
 function tearOffSheet(direction: 'down' | 'left' | 'right' = 'left') {
-  if (currentDay.value >= maxDay) return
+  if (currentDay.value >= maxDay || tearAnimation.value) return
   
   // Check if tearing is allowed
   if (!canTear.value) {
@@ -357,7 +416,7 @@ function tearOffSheet(direction: 'down' | 'left' | 'right' = 'left') {
   const animationClass = actualDirection === 'right' ? 'tear-off-right' : 'tear-off-left'
   tearAnimation.value = animationClass
   
-  setTimeout(() => {
+  tearTimer = setTimeout(() => {
     currentDay.value++
     tearAnimation.value = ''
   }, 700)
@@ -419,11 +478,17 @@ function handleKeydown(e: KeyboardEvent) {
 // Image error handling
 function handleImageError(e: Event) {
   const img = e.target as HTMLImageElement
-  img.src = `https://dummyimage.com/1280x720/374151/fff&text=Tag+${currentDay.value + 1}`
+  img.src = 'https://dummyimage.com/1280x720/374151/fff&text=Bild+folgt'
 }
 
 // Lifecycle
 onMounted(() => {
+  thisYear.value = new Date().getFullYear()
+  const requestedYear = Number(route.query.year)
+  calendarYear.value = availableYears.value.some(y => y.year === requestedYear)
+    ? requestedYear
+    : getYearFor(thisYear.value).year
+
   // Jump to specific day via ?day= query parameter
   const dayParam = route.query.day
   if (dayParam) {
@@ -433,10 +498,7 @@ onMounted(() => {
     }
   } else if (!isPreview.value) {
     // Restore saved position from localStorage on client
-    const saved = localStorage.getItem(STORAGE_KEY)
-    if (saved) {
-      currentDay.value = parseInt(saved, 10)
-    }
+    currentDay.value = loadSavedPosition()
   }
   isHydrated.value = true
   

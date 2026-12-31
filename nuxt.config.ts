@@ -8,7 +8,6 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      title: 'Rein`s Abriss-Kalender 2026',
       htmlAttrs: {
         lang: 'de'
       },
