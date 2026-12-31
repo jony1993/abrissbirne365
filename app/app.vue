@@ -194,7 +194,7 @@
 <script setup lang="ts">
 import { getDayData } from '~/data/calendar'
 
-const maxDay = 365
+const maxDay = 366 // Deckblatt + 365 Tage: Blatt 366 = 31.12.2026
 const calendarYear = 2026
 const STORAGE_KEY = 'abrisskalender_position'
 
