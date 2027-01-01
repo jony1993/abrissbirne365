@@ -7,34 +7,34 @@ import type { DayData } from './calendar'
 export const calendarData2027: Record<number, DayData> = {
   1: {
     title: 'Abriss-Kalender 2027',
-    description: 'Ein Abrisskalender für jeden Tag'
+    description: 'Das Jahr 2027 beginnt mit den Highlights des vergangenen Jahres; wäre ja schad drum.________Burganlage der 2020er.'
   },
   2: {
-    description: 'Wohn-Silo'
+    description: 'Vielleicht wäre es doch besser im Gewerbegebiet aufgehoben.'
   },
   3: {
-    description: 'Wohn-Trafo'
+    description: 'Gekonnte Hangbebauung I'
   },
   4: {
-    description: 'Ach wäre ich doch Schneewittchen'
+    description: 'Gekonnte Hangbebauung II'
   },
   5: {
-    description: 'Thujen-Garde'
+    description: 'Besondere Leute brauchen besondere Häuser I'
   },
   6: {
-    description: 'Für alle Ewigkeit'
+    description: 'Mein Legohaus'
   },
   7: {
-    description: 'Haus ohne Gesicht'
+    description: 'Besondere Leute brauchen besondere Häuser II'
   },
   8: {
-    description: 'Ohne Worte'
+    description: 'Südseiten-Ästhetik'
   },
   9: {
-    description: 'Dachlandschaft'
+    description: '"Versuchs mal mit Gemütlichkeit"'
   },
   10: {
-    description: 'Einfügung in die Nachbarbebauung am Dorfrand'
+    description: 'Einfach nur schön'
   },
   11: {
     description: 'Ohne Worte'

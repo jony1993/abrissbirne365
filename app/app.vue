@@ -43,7 +43,7 @@
             <div class="border-b-2 border-dashed border-gray-300 w-full"></div>
             <div class="relative">
               <img 
-                :src="`${imagePath}/${currentDay + 1}.jpg`" 
+                :src="`${imagePath}/${calendarYear === 2026 ? currentDay + 1 : currentDay}.jpg`"
                 :alt="`Bild des Tages ${currentDay + 1}`" 
                 class="w-full h-auto"
                 @error="handleImageError"
@@ -82,7 +82,7 @@
               <!-- Regular Day Image -->
               <template v-else>
                 <img 
-                  :src="`${imagePath}/${currentDay}.jpg`" 
+                  :src="`${imagePath}/${calendarYear === 2026 ? currentDay : currentDay - 1}.jpg`" 
                   :alt="`Bild des Tages ${currentDay}`" 
                   class="w-full h-auto"
                   @error="handleImageError"
@@ -229,7 +229,7 @@ const imagePath = computed(() => activeYear.value.imagePath)
 
 useHead({ title: () => `Rein\`s Abriss-Kalender ${calendarYear.value}` })
 
-// Get stamp date in format "DI 19.09.2026"
+// Get stamp date in format "DI 19.09.2027"
 // Day 1 = cover, Day 2 = January 1st, so we use dayNumber - 1
 function getStampDate(dayNumber: number): string {
   const date = new Date(calendarYear.value, 0, dayNumber - 1)
@@ -270,7 +270,10 @@ function savPosition(day: number) {
 
 // Check if in preview mode
 const route = useRoute()
-const isPreview = computed(() => route.query.preview === 'true')
+const isPreview = computed(() => 
+  route.query.preview === 'true' || import.meta.dev
+)
+
 
 // State - always start at 1 for SSR, restore from localStorage in onMounted
 const currentDay = ref(1)
@@ -283,7 +286,17 @@ const currentSheet = ref<HTMLElement | null>(null)
 
 // Computed
 const formattedDate = computed(() => formatDate(currentDay.value))
-const dayData = computed(() => activeYear.value.days[currentDay.value] ?? { description: '' })
+const dayData = computed(() => {
+  if (calendarYear.value === 2026) {
+    return activeYear.value.days[currentDay.value] ?? { description: '' }
+  }
+  return currentDay.value === 1 
+    ? { description: '' } 
+    : (activeYear.value.days[currentDay.value - 1] ?? { description: '' })
+})
+
+
+
 const showTearMessage = ref(false)
 const showAbout = ref(false)
 
